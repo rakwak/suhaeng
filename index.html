@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <title>수행평가 일정</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>수행평가</h1>
+        <p class="today" id="today"></p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="exportBtn">내보내기</button>
+        <button type="button" class="btn-ghost" id="importBtn">불러오기</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary" id="summary" aria-label="요약"></section>
+
+    <section class="filters" aria-label="필터">
+      <select id="subjectFilter" class="select" aria-label="과목 필터"></select>
+      <div class="chips" id="statusFilter" role="group" aria-label="상태 필터">
+        <button type="button" class="chip active" data-status="all">전체</button>
+        <button type="button" class="chip" data-status="todo">준비 전</button>
+        <button type="button" class="chip" data-status="doing">준비 중</button>
+        <button type="button" class="chip" data-status="done">완료</button>
+      </div>
+    </section>
+
+    <section id="activeList" class="card-list" aria-live="polite"></section>
+
+    <details id="doneSection" class="done-section">
+      <summary>완료한 수행평가 <span class="count" id="doneCount">0</span></summary>
+      <div id="doneList" class="card-list"></div>
+    </details>
+  </main>
+
+  <button type="button" class="fab" id="addBtn" aria-label="수행평가 추가">+</button>
+
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="form" autocomplete="off">
+      <header class="sheet-head">
+        <h2 id="editorTitle">수행평가 추가</h2>
+        <button type="button" class="icon-btn" id="closeBtn" aria-label="닫기">×</button>
+      </header>
+
+      <div class="sheet-body">
+        <label class="field">
+          <span class="label">과목</span>
+          <input name="subject" list="subjectOptions" required maxlength="30" placeholder="예: 국어">
+        </label>
+        <label class="field">
+          <span class="label">이름</span>
+          <input name="title" required maxlength="80" placeholder="예: 비문학 독서 감상문">
+        </label>
+        <div class="row">
+          <label class="field">
+            <span class="label">날짜</span>
+            <input type="date" name="date" required>
+          </label>
+          <label class="field">
+            <span class="label">교시</span>
+            <select name="period" id="periodSelect"></select>
+          </label>
+        </div>
+
+        <fieldset class="field" id="formatField">
+          <legend class="label">형식</legend>
+          <div class="pills" id="formatPills"></div>
+          <p class="field-error">형식을 골라 주세요.</p>
+        </fieldset>
+
+        <label class="field">
+          <span class="label">분량 조건</span>
+          <input name="volume" maxlength="120" placeholder="예: 원고지 2매 이상 / 발표 5분 이내">
+        </label>
+        <label class="field">
+          <span class="label">허용 자료</span>
+          <input name="materials" maxlength="120" placeholder="예: 교과서, A4 메모 1장">
+        </label>
+
+        <div class="field">
+          <span class="label">준비 체크리스트</span>
+          <ul class="check-editor" id="checkEditor"></ul>
+          <div class="check-add">
+            <input id="checkInput" maxlength="100" placeholder="할 일을 입력하고 추가" enterkeyhint="done">
+            <button type="button" class="btn btn-secondary" id="checkAddBtn">추가</button>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend class="label">상태</legend>
+          <div class="pills" id="statusPills"></div>
+        </fieldset>
+
+        <label class="field">
+          <span class="label">점수</span>
+          <input name="score" maxlength="30" placeholder="예: 18/20">
+        </label>
+        <label class="field">
+          <span class="label">메모</span>
+          <textarea name="memo" rows="3" placeholder="선생님 공지, 주의할 점 등"></textarea>
+        </label>
+      </div>
+
+      <footer class="sheet-foot">
+        <button type="button" class="btn btn-danger" id="deleteBtn">삭제</button>
+        <button type="button" class="btn btn-secondary" id="cancelBtn">취소</button>
+        <button type="submit" class="btn btn-primary">저장</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <datalist id="subjectOptions"></datalist>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
